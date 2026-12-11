@@ -1,0 +1,5 @@
+dataset,protected,access_rate,access_rate_ci,mean_boundary_gap,AUC
+adult,0,11.41,0.4,0.3314,0.8697
+adult,1,8.47,1.09,0.3696,0.8697
+compas,0,33.14,6.11,0.1656,0.7223
+compas,1,21.95,3.4,0.2044,0.7223

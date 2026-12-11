@@ -1,0 +1,3 @@
+dataset,raw_access_gap_pp,raw_access_gap_ci,residual_coef_mean,residual_pvalue_mean,residual_pvalue_max
+adult,2.94,1.04,0.2954,0.0364,0.1157
+compas,11.2,4.84,-0.3042,0.4002,0.8128

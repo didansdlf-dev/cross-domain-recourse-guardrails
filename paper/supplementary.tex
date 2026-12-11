@@ -1,0 +1,97 @@
+%% ============================================================================
+%% supplementary.tex  --  Supplementary material (submit as a separate file).
+%% Blinded: no author information. Compile standalone to a self-contained PDF.
+%% Compile: pdflatex supplementary.tex  (no bibliography required)
+%% ============================================================================
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage[hidelinks]{hyperref}
+
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+
+\title{Supplementary Material\\
+\large Auditable Algorithmic Recourse for Credit Decision Support:
+Reliability Metrics and Constraint Guardrails Across Lending Contexts}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+\noindent This supplementary material accompanies the main manuscript. It documents the
+competing-method comparison in full: the exact specification of the four unguarded
+recourse generators, the per-seed results underlying the summary table in the main
+text, and a visual summary. All code and per-seed result tables are also available in
+the anonymized repository linked in the main manuscript.
+
+% =============================================================================
+\section{Competing recourse generators}
+\label{sup:methods}
+To establish that the reliability of guardrailed recourse is a property of the
+constraints rather than of the counterfactual generator, full guardrails
+(Scenario~C) are compared against four unguarded generators under identical reliability
+metrics on the full rejected population of the three retail-credit datasets, over the
+five bootstrap seeds $\{42, 123, 456, 789, 2024\}$. Every generator produces up to four
+pathways per rejected borrower, and the Violation Rate (VR), the Action Violation Rate,
+the Pathway Reliable Recourse Rate and the Borrower Reliable Recourse Rate are computed
+identically for every method, so that any difference reflects the guardrails and not the
+metric or the sample.
+
+\begin{description}
+\item[Full guardrails (ours).] DiCE random search with the immutable features fixed and
+a per-borrower permitted range on the actionable features (a $\pm20\%$ window for
+continuous features, an absolute $\pm1$-step window for ordinal features), clipped to the
+observed data range. This is Scenario~C of the main text.
+\item[DiCE random (unguarded).] DiCE random search allowed to vary all features,
+including immutable ones, with no permitted range.
+\item[DiCE genetic (unguarded).] DiCE genetic search, otherwise configured as the
+random-search baseline.
+\item[DiCE kd-tree (unguarded).] DiCE kd-tree search, which draws counterfactuals from
+observed training points, with no constraints.
+\item[Nearest-counterfactual (unguarded).] For each rejected borrower, the closest
+opposite-class (non-default) training points under a standardized $\ell_1$ distance,
+returning up to four neighbours. This is a dependency-free baseline in the instance-based
+spirit of the original counterfactual-explanation formulation.
+\end{description}
+
+All models are gradient-boosted tree classifiers (XGBoost) under the common fixed
+hyperparameter configuration used throughout the study (200 trees of depth 4, learning
+rate $0.05$, subsample $0.8$, column-subsample $0.7$), held constant across datasets and
+seeds so that the comparison isolates the recourse layer.
+
+% =============================================================================
+\section{Visual summary}
+\label{sup:figure}
+Figure~\ref{fig:sup-baseline} shows the Pathway Reliable Recourse Rate of each method
+on the three datasets (five-seed means). Full guardrails dominate every unguarded
+generator by a wide margin on every dataset, and the four unguarded generators, despite
+searching in very different ways, all fall far below the guardrailed configuration.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\linewidth]{figures/fig_04_baseline_comparison.pdf}
+\caption{Pathway Reliable Recourse Rate by method and dataset (five-seed means, full
+rejected population). Full guardrails are the only configuration that remains reliable;
+the four unguarded generators collapse regardless of search strategy.}
+\label{fig:sup-baseline}
+\end{figure}
+
+% =============================================================================
+\section{Per-seed results}
+\label{sup:perseed}
+Table~\ref{tab:sup-perseed} reports the per-seed values that underlie the five-seed
+means in the main text. The guardrail ordering is stable across all five seeds in every
+dataset: full guardrails hold the Violation Rate at zero and the Pathway Reliable
+Recourse Rate near ninety percent or above, while every unguarded generator remains far
+below.
+
+\input{sup_perseed_table}
+
+\end{document}

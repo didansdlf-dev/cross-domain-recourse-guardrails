@@ -1,8 +1,9 @@
-# Cross-Domain Reliability and Equity of Risk-Guardrailed Algorithmic Recourse
+# Auditable Algorithmic Recourse for Credit Decision Support
 
 This repository contains the code, analysis notebooks, and manuscript source for the
-paper "Cross-Domain Reliability and Equity of Risk-Guardrailed Algorithmic Recourse:
-From Binary Retail Credit to Multi-Grade Corporate Ratings."
+paper "Auditable Algorithmic Recourse for Credit Decision Support: Reliability Metrics
+and Constraint Guardrails Across Lending Contexts" (prepared for Decision Support
+Systems).
 
 > Anonymized for double-blind review. Author names, affiliations, and the target
 > journal are withheld in the blinded manuscript. This repository contains no
@@ -23,6 +24,10 @@ Recourse Rate) across six benchmarks and three questions.
   eliminates immutable-variable violations, and full guardrails yield the highest
   Pathway Reliable Recourse Rate. With the two datasets from the original validation,
   this spans five lending contexts.
+- Competing-method comparison. Full guardrails are benchmarked against four unguarded
+  recourse generators (DiCE random, DiCE genetic, DiCE kd-tree, and a
+  nearest-counterfactual baseline) under identical reliability metrics, showing that
+  reliability is a property of the guardrails rather than of any generator family.
 - Ordinal recourse (methodological extension). Recourse is reframed from binary
   approval to a crossing of the investment-grade boundary on corporate credit
   ratings, showing the framework transfers to a graded setting without architectural
@@ -41,16 +46,21 @@ Recourse Rate) across six benchmarks and three questions.
 │   ├── 00_setup_and_data_profiling.ipynb
 │   ├── 01_rq2_corporate_ordinal_recourse.ipynb
 │   ├── 02_rq1_retail_transferability.ipynb
-│   └── 03_rq3_fairness_stratified_thresholds.ipynb
+│   ├── 03_rq3_fairness_stratified_thresholds.ipynb
+│   └── 04_rq1b_competing_method_comparison.ipynb
 ├── results/
 │   ├── figures/          # Grayscale figures (PNG + PDF, 600 dpi)
 │   └── tables/           # Result tables (CSV)
-├── paper/                # Manuscript source (elsarticle, double-blind)
+├── paper/                # Manuscript source (elsarticle)
 │   ├── main.tex          # Blinded manuscript (no author information)
 │   ├── appendix.tex      # Appendix, included by main.tex
+│   ├── table_baseline_comparison.tex  # Competing-method table, input by main.tex
+│   ├── supplementary.tex # Supplementary material (methods, per-seed table, figure)
+│   ├── sup_perseed_table.tex          # Per-seed longtable, input by supplementary.tex
 │   ├── references.bib    # Bibliography (author-year)
 │   ├── title_page.tex    # Separate title page (author information; submit separately)
-│   └── figures/          # PDF figures used by the manuscript
+│   ├── highlights.tex    # Research highlights (submit separately)
+│   └── figures/          # PDF figures used by the manuscript and supplement
 ├── requirements.txt
 └── README.md
 ```
@@ -92,6 +102,7 @@ jupyter nbconvert --to notebook --execute --inplace 00_setup_and_data_profiling.
 jupyter nbconvert --to notebook --execute --inplace 01_rq2_corporate_ordinal_recourse.ipynb
 jupyter nbconvert --to notebook --execute --inplace 02_rq1_retail_transferability.ipynb
 jupyter nbconvert --to notebook --execute --inplace 03_rq3_fairness_stratified_thresholds.ipynb
+jupyter nbconvert --to notebook --execute --inplace 04_rq1b_competing_method_comparison.ipynb
 ```
 
 All tables and figures are written under `results/`.

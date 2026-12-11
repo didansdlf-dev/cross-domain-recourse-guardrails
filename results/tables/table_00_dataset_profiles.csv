@@ -1,0 +1,7 @@
+dataset,role,n_rows,n_cols,target,target_type,n_classes,missing_cells
+credit_risk,core-RQ1,32581,12,loan_status,binary,2,4011
+taiwan,core-RQ1,30000,24,DEFAULT,binary,2,0
+gmsc,core-RQ1,150000,10,DEFAULT,binary,2,0
+corporate_rating,methodology-RQ2,2029,31,Rating,multiclass,10,0
+adult,fairness-RQ3,48842,16,HIGH_INCOME,binary,2,2203
+compas,fairness-RQ3,7214,53,two_year_recid,binary,2,71220
