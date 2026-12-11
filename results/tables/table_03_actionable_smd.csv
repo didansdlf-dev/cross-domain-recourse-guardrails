@@ -1,8 +1,0 @@
-dataset,feature,smd_disadv_minus_adv
-adult,hours-per-week,-0.485
-adult,capital-gain,-0.055
-adult,capital-loss,0.015
-adult,education-num,0.129
-compas,priors_count,0.479
-compas,juv_fel_count,0.104
-compas,juv_misd_count,0.303
