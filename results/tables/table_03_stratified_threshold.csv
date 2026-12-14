@@ -1,5 +1,0 @@
-dataset,rule,gap_pp,gap_pp_ci,access_advantaged,access_disadvantaged
-adult,fixed_20,2.93,1.04,11.41,8.47
-adult,stratified_disadv_40,-4.2,1.17,11.41,15.6
-compas,fixed_20,11.2,4.84,33.14,21.95
-compas,stratified_disadv_40,-1.99,4.46,33.14,35.13
