@@ -1,0 +1,11 @@
+dataset,method,seed,AUC,RR,paths,VR,Action_VR,Pathway_Reliable_RR,Borrower_Reliable_RR,n_rejected
+taiwan,guardrail_C_random,42,0.7801,86.8,850,0.0,6.24,93.76,85.6,250
+taiwan,guardrail_C_kdtree,42,0.7801,0.0,0,0.0,0.0,0.0,0.0,250
+taiwan,guardrail_C_random,123,0.7862,95.2,946,0.0,5.29,94.71,94.8,250
+taiwan,guardrail_C_kdtree,123,0.7862,0.0,0,0.0,0.0,0.0,0.0,250
+taiwan,guardrail_C_random,456,0.7809,90.8,896,0.0,6.92,93.08,88.4,250
+taiwan,guardrail_C_kdtree,456,0.7809,0.0,0,0.0,0.0,0.0,0.0,250
+taiwan,guardrail_C_random,789,0.7956,87.2,865,0.0,6.01,93.99,86.0,250
+taiwan,guardrail_C_kdtree,789,0.7956,0.0,0,0.0,0.0,0.0,0.0,250
+taiwan,guardrail_C_random,2024,0.7746,92.8,924,0.0,6.49,93.51,92.0,250
+taiwan,guardrail_C_kdtree,2024,0.7746,0.0,0,0.0,0.0,0.0,0.0,250

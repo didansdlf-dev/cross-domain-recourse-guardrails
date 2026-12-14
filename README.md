@@ -1,9 +1,9 @@
-# Auditable Algorithmic Recourse for Credit Decision Support
+# Auditable Algorithmic Recourse for Knowledge-Based Credit Decision Support
 
 This repository contains the code, analysis notebooks, and manuscript source for the
-paper "Auditable Algorithmic Recourse for Credit Decision Support: Reliability Metrics
-and Constraint Guardrails Across Lending Contexts" (prepared for Decision Support
-Systems).
+paper "Auditable Algorithmic Recourse for Knowledge-Based Credit Decision Support:
+Reliability Metrics and Constraint Guardrails Across Lending Contexts" (prepared for
+Knowledge-Based Systems).
 
 > Anonymized for double-blind review. Author names, affiliations, and the target
 > journal are withheld in the blinded manuscript. This repository contains no
@@ -17,7 +17,12 @@ framework ("risk guardrails") beyond its original two-dataset validation. It emb
 three financial-risk constraints, namely immutability, logical consistency, and an
 action-cost bound, into the CFE objective and evaluates recourse reliability with two
 complementary metrics (the Pathway Reliable Recourse Rate and the Borrower Reliable
-Recourse Rate) across six benchmarks and three questions.
+Recourse Rate) across six benchmarks.
+
+The methodological claim is that reliability is engineered at the constraint layer and
+is independent of the counterfactual generator underneath it: the guardrails can be
+placed on top of any generation method and make recourse feasibility a specifiable,
+measurable, and auditable control rather than a property of a chosen algorithm.
 
 - Transferability. The guardrail architecture is replicated on three additional
   binary retail-credit datasets, confirming two core properties: immutability
@@ -26,16 +31,22 @@ Recourse Rate) across six benchmarks and three questions.
   this spans five lending contexts.
 - Competing-method comparison. Full guardrails are benchmarked against four unguarded
   recourse generators (DiCE random, DiCE genetic, DiCE kd-tree, and a
-  nearest-counterfactual baseline) under identical reliability metrics, showing that
-  reliability is a property of the guardrails rather than of any generator family.
+  nearest-counterfactual baseline) under identical reliability metrics.
+- Cross-design (generator independence). The identical guardrails are applied on top
+  of three different generators (DiCE random, genetic, and kd-tree) and scored under
+  the same metrics. The Violation Rate is driven to zero on every generator and every
+  dataset, while the Pathway Reliable Recourse Rate recovers from below two percent
+  (unguarded genetic and kd-tree) to between 83% and 96%. The generator governs reach,
+  not reliability.
 - Ordinal recourse (methodological extension). Recourse is reframed from binary
   approval to a crossing of the investment-grade boundary on corporate credit
   ratings, showing the framework transfers to a graded setting without architectural
   change.
-- Equity (external validation). Using two standard fairness benchmarks as
+- Equity (exploratory auxiliary analysis). Using two standard fairness benchmarks as
   methodological probes, recourse-accessibility gaps are decomposed into a
   decision-boundary-distance component and a residual, and a risk-stratified
-  actionability threshold is evaluated.
+  actionability threshold is evaluated. This is presented as a proof of concept rather
+  than a validated fairness result.
 
 ## Repository structure
 
@@ -47,14 +58,16 @@ Recourse Rate) across six benchmarks and three questions.
 │   ├── 01_rq2_corporate_ordinal_recourse.ipynb
 │   ├── 02_rq1_retail_transferability.ipynb
 │   ├── 03_rq3_fairness_stratified_thresholds.ipynb
-│   └── 04_rq1b_competing_method_comparison.ipynb
+│   ├── 04_rq1b_competing_method_comparison.ipynb
+│   └── 05_rq1c_crossdesign_guardrail_transfer.ipynb   # NEW: generator-independence
 ├── results/
 │   ├── figures/          # Grayscale figures (PNG + PDF, 600 dpi)
-│   └── tables/           # Result tables (CSV)
+│   └── tables/           # Result tables (CSV), including table_05_crossdesign_*
 ├── paper/                # Manuscript source (elsarticle)
 │   ├── main.tex          # Blinded manuscript (no author information)
 │   ├── appendix.tex      # Appendix, included by main.tex
 │   ├── table_baseline_comparison.tex  # Competing-method table, input by main.tex
+│   ├── table_crossdesign.tex          # NEW: cross-design table, input by main.tex
 │   ├── supplementary.tex # Supplementary material (methods, per-seed table, figure)
 │   ├── sup_perseed_table.tex          # Per-seed longtable, input by supplementary.tex
 │   ├── references.bib    # Bibliography (author-year)
@@ -74,16 +87,30 @@ are not printed, for anonymity.
 
 - Python 3.10 or later.
 - Fixed primary seed (42) and five-seed bootstrap `{42, 123, 456, 789, 2024}`,
-  applied to all three analyses including the equity analysis.
+  applied to all analyses including the cross-design and the equity analysis.
 - XGBoost base classifiers under a common fixed hyperparameter configuration (held
   constant across datasets and seeds; no per-dataset tuning), so that differences in
   guardrail behavior cannot be attributed to model selection.
-- DiCE (random search) for counterfactual generation, four pathways per case.
+- DiCE for counterfactual generation (random search in the main analyses; random,
+  genetic, and kd-tree in the cross-design), four pathways per case.
 - 80/20 stratified train/test split; a ±20% action-cost window for continuous
   features, with an absolute ±1-step window for ordinal, zero-floor features.
 - The equity accessibility measure uses a fast per-feature perturbation of the
   actionable variables rather than full counterfactual search, for tractability over
   the large fairness-benchmark populations.
+
+### Cross-design note (notebook 05)
+
+For credit_risk and gmsc, all three generators run on the full rejected population
+over five seeds. For taiwan, whose six-dimensional ordinal repayment space makes
+genetic search computationally prohibitive, the random and kd-tree arms run on a
+250-borrower sample per seed; the guardrailed random arm reproduces the
+full-population pattern. To run the taiwan genetic arm on adequate hardware, add
+`"genetic"` to that dataset's generator list in the notebook and remove the sample
+cap. The guardrailed kd-tree arm attains a zero Violation Rate but a low Borrower
+Reliable Recourse Rate, because kd-tree returns training points that rarely fall
+inside the per-borrower window and so seldom yields an in-range pathway; this
+illustrates that the guardrails control reliability while the generator governs reach.
 
 ### Setup
 
@@ -103,9 +130,14 @@ jupyter nbconvert --to notebook --execute --inplace 01_rq2_corporate_ordinal_rec
 jupyter nbconvert --to notebook --execute --inplace 02_rq1_retail_transferability.ipynb
 jupyter nbconvert --to notebook --execute --inplace 03_rq3_fairness_stratified_thresholds.ipynb
 jupyter nbconvert --to notebook --execute --inplace 04_rq1b_competing_method_comparison.ipynb
+jupyter nbconvert --to notebook --execute --inplace 05_rq1c_crossdesign_guardrail_transfer.ipynb
 ```
 
-All tables and figures are written under `results/`.
+Notebook `05` is run from the repository root (it reads `data/` and writes
+`results/tables/`); the others are run from `notebooks/`. All tables and figures are
+written under `results/`. The cross-design writes
+`results/tables/table_05_crossdesign_perseed.csv` and
+`results/tables/table_05_crossdesign_summary.csv`.
 
 ### Building the manuscript
 

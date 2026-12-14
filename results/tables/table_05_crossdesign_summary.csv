@@ -1,0 +1,9 @@
+dataset,method,AUC,RR,VR,Action_VR,Pathway_Reliable_RR,Pathway_Reliable_RR_ci,Borrower_Reliable_RR
+credit_risk,guardrail_C_genetic,0.93,99.91,0.0,16.9,83.1,8.4,89.53
+credit_risk,guardrail_C_kdtree,0.93,4.95,0.0,8.35,91.65,6.88,4.51
+credit_risk,guardrail_C_random,0.93,100.0,0.0,3.61,96.39,1.66,99.98
+gmsc,guardrail_C_genetic,0.87,100.0,0.0,13.17,86.83,1.59,88.38
+gmsc,guardrail_C_kdtree,0.87,4.8,0.0,6.57,93.43,4.27,4.39
+gmsc,guardrail_C_random,0.87,99.95,0.0,10.62,89.38,0.41,99.8
+taiwan,guardrail_C_kdtree,0.78,0.0,0.0,0.0,0.0,0.0,0.0
+taiwan,guardrail_C_random,0.78,90.56,0.0,6.19,93.81,0.53,89.36
